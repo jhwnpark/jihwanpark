@@ -30,7 +30,7 @@
   });
 
   // --- the easter egg: every dropped flake has a 1% chance of changing the page ---
-  // The same elements get new text, so nothing moves. Reloading the page undoes it.
+  // The same elements get new text, so nothing moves. The next drop (or a reload) puts it back.
   var egg = (function () {
     var h1 = document.querySelector('h1');
     var h2 = document.querySelector('h2');
@@ -47,6 +47,7 @@
     var hatched = false;
     return {
       chance: 0.01,
+      hatched: function () { return hatched; },
       hatch: function () {
         if (hatched) return;
         hatched = true;
@@ -136,7 +137,10 @@
     f.v = 0;                                       // fall slowly again, speeding up to its usual pace
     f.floor = Math.max(H - 40, Math.min(H - SIZE, f.y + 12));
     f.el.className = 'snowflake';
-    if (egg && Math.random() < egg.chance) egg.hatch();   // on letting go, not on grabbing
+    if (egg) {                                     // on letting go, not on grabbing:
+      if (egg.hatched()) egg.reset();              //   once changed, the next drop always brings the page back
+      else if (Math.random() < egg.chance) egg.hatch();   //   otherwise a 1% chance of changing it
+    }
   }
 
   for (var n = 0; n < N; n++) {
