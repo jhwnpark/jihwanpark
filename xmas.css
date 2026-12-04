@@ -87,3 +87,16 @@ html.xmas .snowflake {
   -webkit-user-drag: none;
 }
 html.xmas .snowflake.held { cursor: grabbing; }
+
+/* dev tool label (only appears with ?dev in the address) */
+html.xmas .xmas-dev {
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  z-index: 3;
+  padding: 3px 7px;
+  font: 11px/1.4 "Courier New", Courier, monospace;
+  color: #c9d4f2;
+  background: rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}

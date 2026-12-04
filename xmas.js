@@ -29,6 +29,66 @@
     })();
   });
 
+  // --- the easter egg: every dropped flake has a 1% chance of changing the page ---
+  // The same elements get new text, so nothing moves. Reloading the page undoes it.
+  var egg = (function () {
+    var h1 = document.querySelector('h1');
+    var h2 = document.querySelector('h2');
+    var a = document.querySelector('ul li a');            // the top writing
+    if (!h1 || !h2 || !a) return null;
+    var cap = document.querySelector('#tree figcaption');
+    var before = { h1: h1.textContent, h2: h2.textContent, a: a.textContent, href: a.getAttribute('href'),
+                   cap: cap ? cap.innerHTML : '' };
+    // everything else goes: the intro, the other writings, the email (hidden in place, so nothing shifts)
+    var rest = document.querySelectorAll('body > p, ul li:not(:first-child)');
+    function show(on) {
+      for (var i = 0; i < rest.length; i++) rest[i].style.visibility = on ? '' : 'hidden';
+    }
+    var hatched = false;
+    return {
+      chance: 0.01,
+      hatch: function () {
+        if (hatched) return;
+        hatched = true;
+        h1.textContent = 'Who’d have thought...';
+        h2.textContent = '...that snow falls';
+        a.textContent = 'click here';
+        a.setAttribute('href', 'https://www.youtube.com/watch?v=OucJHUsM_F8&t=1191s');   // Feldman, Three Voices, 19:51
+        if (cap) cap.innerHTML = 'Fig. 1. <span class="m">&#x2133;(&#x2124;)</span>.';
+        show(false);
+      },
+      reset: function () {
+        hatched = false;
+        h1.textContent = before.h1;
+        h2.textContent = before.h2;
+        a.textContent = before.a;
+        a.setAttribute('href', before.href);
+        if (cap) cap.innerHTML = before.cap;
+        show(true);
+      }
+    };
+  })();
+
+  // Dev tool. Set DEV_TOOL to true to test, then use the keys:
+  //   E = make it happen now, R = put the page back, D = toggle the drop chance between 1% and 100%.
+  var DEV_TOOL = false;
+  if (egg && DEV_TOOL) {
+    var tag = document.createElement('div');
+    tag.className = 'xmas-dev';
+    var label = function () {
+      tag.textContent = 'dev · E: now · R: reset · D: drop chance ' + Math.round(egg.chance * 100) + '%';
+    };
+    label();
+    document.body.appendChild(tag);
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var k = (e.key || '').toLowerCase();
+      if (k === 'e') egg.hatch();
+      else if (k === 'r') egg.reset();
+      else if (k === 'd') { egg.chance = egg.chance === 1 ? 0.01 : 1; label(); }
+    });
+  }
+
   if (still) return;
 
   // --- snow, the 1998 way: 25 copies of one GIF, moved on a timer in whole pixels ---
@@ -76,6 +136,7 @@
     f.v = 0;                                       // fall slowly again, speeding up to its usual pace
     f.floor = Math.max(H - 40, Math.min(H - SIZE, f.y + 12));
     f.el.className = 'snowflake';
+    if (egg && Math.random() < egg.chance) egg.hatch();   // on letting go, not on grabbing
   }
 
   for (var n = 0; n < N; n++) {
