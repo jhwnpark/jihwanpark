@@ -76,6 +76,14 @@ html.xmas .snowflake {
   height: 18px;
   image-rendering: crisp-edges;
   image-rendering: pixelated;
-  pointer-events: none;
   z-index: 2;
+  /* draggable: a 6px invisible margin around each flake makes it easier to catch */
+  padding: 6px;
+  margin: -6px 0 0 -6px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
 }
+html.xmas .snowflake.held { cursor: grabbing; }
