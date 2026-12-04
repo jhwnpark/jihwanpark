@@ -29,7 +29,7 @@
     })();
   });
 
-  // --- the easter egg: every dropped flake has a 1% chance of changing the page ---
+  // --- the easter egg: every dropped flake has a 0.01% chance (1 in 10,000) of changing the page ---
   // The same elements get new text, so nothing moves. The next drop (or a reload) puts it back.
   var egg = (function () {
     var h1 = document.querySelector('h1');
@@ -46,7 +46,8 @@
     }
     var hatched = false;
     return {
-      chance: 0.01,
+      base: 0.0001,
+      chance: 0.0001,
       hatched: function () { return hatched; },
       hatch: function () {
         if (hatched) return;
@@ -71,13 +72,13 @@
   })();
 
   // Dev tool. Set DEV_TOOL to true to test, then use the keys:
-  //   E = make it happen now, R = put the page back, D = toggle the drop chance between 1% and 100%.
+  //   E = make it happen now, R = put the page back, D = toggle the drop chance between 0.01% and 100%.
   var DEV_TOOL = false;
   if (egg && DEV_TOOL) {
     var tag = document.createElement('div');
     tag.className = 'xmas-dev';
     var label = function () {
-      tag.textContent = 'dev · E: now · R: reset · D: drop chance ' + Math.round(egg.chance * 100) + '%';
+      tag.textContent = 'dev · E: now · R: reset · D: drop chance ' + +(egg.chance * 100).toFixed(4) + '%';
     };
     label();
     document.body.appendChild(tag);
@@ -86,7 +87,7 @@
       var k = (e.key || '').toLowerCase();
       if (k === 'e') egg.hatch();
       else if (k === 'r') egg.reset();
-      else if (k === 'd') { egg.chance = egg.chance === 1 ? 0.01 : 1; label(); }
+      else if (k === 'd') { egg.chance = egg.chance === 1 ? egg.base : 1; label(); }
     });
   }
 
@@ -139,7 +140,7 @@
     f.el.className = 'snowflake';
     if (egg) {                                     // on letting go, not on grabbing:
       if (egg.hatched()) egg.reset();              //   once changed, the next drop always brings the page back
-      else if (Math.random() < egg.chance) egg.hatch();   //   otherwise a 1% chance of changing it
+      else if (Math.random() < egg.chance) egg.hatch();   //   otherwise a 0.01% chance of changing it
     }
   }
 
