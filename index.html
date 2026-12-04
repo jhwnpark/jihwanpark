@@ -4,6 +4,22 @@
   <meta charset="UTF-8">
   <title>Jihwan Park</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="xmas.css">
+  <script>
+    // Christmas mode: from the first Sunday of Advent through Epiphany (Jan 6), by the visitor's clock.
+    // Add ?xmas=1 or ?xmas=0 to the URL to force it on or off.
+    (function () {
+      var force = /[?&]xmas=([01])/.exec(location.search);
+      var d = new Date(), on;
+      if (force) on = force[1] === '1';
+      else if (d.getMonth() === 0) on = d.getDate() <= 6;
+      else {
+        var y = d.getFullYear(), w = new Date(y, 11, 25).getDay();
+        on = d >= new Date(y, 11, 25 - (w || 7) - 21);   // fourth Sunday before Christmas
+      }
+      if (on) document.documentElement.className += ' xmas';
+    })();
+  </script>
 </head>
 <body>
   <h1>Jihwan Park</h1>
@@ -18,5 +34,56 @@
   </ul>
 
   <p>Email: <a href="mailto:jhwnpark@snu.ac.kr">jhwnpark@snu.ac.kr</a></p>
+
+  <!-- Christmas tree: only shown in season (see the script in <head>) -->
+  <template id="xmas-tree">
+    <figure id="tree">
+      <svg viewBox="0 0 240 300" width="270" role="img" aria-label="The Berkovich spectrum of the integers, drawn as a Christmas tree">
+        <defs>
+          <filter id="glow" x="-150%" y="-150%" width="400%" height="400%">
+            <feGaussianBlur stdDeviation="2.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <rect class="trunk" x="109" y="256" width="22" height="28"/>
+
+        <g class="body">
+          <line x1="120" y1="110" x2="120" y2="24"/>   <!-- archimedean branch -->
+          <line x1="120" y1="110" x2="22"  y2="236"/>  <!-- p = 2 -->
+          <line x1="120" y1="110" x2="80"  y2="250"/>  <!-- p = 3 -->
+          <line x1="120" y1="110" x2="160" y2="250"/>  <!-- p = 5 -->
+          <line x1="120" y1="110" x2="218" y2="236"/>  <!-- p -->
+        </g>
+
+        <text class="dots" x="189" y="249" text-anchor="middle">&#x22EF;</text>
+
+        <polygon class="bulb y star" points="120,11 123.17,19.63 132.36,19.98 125.14,25.67 127.64,34.52 120,29.4 112.36,34.52 114.86,25.67 107.64,19.98 116.83,19.63"/>
+        <circle class="bulb r" cx="120" cy="110" r="5"/>
+        <circle class="bulb y" cx="22"  cy="236" r="5"/>
+        <circle class="bulb r" cx="80"  cy="250" r="5"/>
+        <circle class="bulb y" cx="160" cy="250" r="5"/>
+        <circle class="bulb r" cx="218" cy="236" r="5"/>
+
+        <g class="lbl">
+          <!-- points -->
+          <text x="130" y="114">&#x211A;</text>
+          <text x="22"  y="257" text-anchor="middle">&#x1D53D;<tspan class="sub" dx="-1.5" dy="3">2</tspan></text>
+          <text x="80"  y="271" text-anchor="middle">&#x1D53D;<tspan class="sub" dx="-1.5" dy="3">3</tspan></text>
+          <text x="160" y="271" text-anchor="middle">&#x1D53D;<tspan class="sub" dx="-1.5" dy="3">5</tspan></text>
+          <text x="218" y="257" text-anchor="middle">&#x1D53D;<tspan class="sub" dx="-1.5" dy="3">&#x1D45D;</tspan></text>
+          <!-- branches -->
+          <text x="111" y="72" text-anchor="end">&#x211D;</text>
+          <text x="62"  y="166" text-anchor="end">&#x211A;<tspan class="sub" dy="3">2</tspan></text>
+          <text x="88"  y="210" text-anchor="end">&#x211A;<tspan class="sub" dy="3">3</tspan></text>
+          <text x="152" y="210">&#x211A;<tspan class="sub" dy="3">5</tspan></text>
+          <text x="178" y="166">&#x211A;<tspan class="sub" dy="3">&#x1D45D;</tspan></text>
+        </g>
+      </svg>
+      <figcaption>Fig. 1. The Berkovich spectrum <span class="m">&#x2133;(&#x2124;)</span>.</figcaption>
+    </figure>
+  </template>
+
+  <script src="xmas.js"></script>
 </body>
 </html>

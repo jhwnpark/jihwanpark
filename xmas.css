@@ -1,0 +1,81 @@
+/* Christmas mode. Everything here applies only when <html> has the class "xmas",
+   which the script in index.html sets from the first Sunday of Advent through Jan 6. */
+
+/* A 4 KB subset of Latin Modern Math (GUST Font License), renamed "LM Math Xmas Subset":
+   just the glyphs the figure uses, so the M is the \mathcal shape and the blackboard
+   letters look like LaTeX on every machine. Only downloaded when the tree is shown. */
+@font-face {
+  font-family: "LM Math Xmas Subset";
+  src: url("lmmath-xmas.woff2") format("woff2");
+}
+
+/* --- night sky --- */
+html.xmas, html.xmas body { background-color: #0c1230; }
+html.xmas body { color: #ecebe4; }
+
+html.xmas a         { color: #a9c8ff; }
+html.xmas a:visited { color: #cdb4ff; }
+
+html.xmas h1, html.xmas h2, html.xmas p, html.xmas ul { position: relative; z-index: 1; }
+
+/* --- the tree: the Berkovich spectrum of Z --- */
+html.xmas #tree {
+  position: relative;
+  z-index: 1;
+  margin: 48px 0 0;
+  width: max-content;
+  text-align: center;
+}
+
+html.xmas #tree svg { display: block; margin: 0 auto; overflow: visible; }
+
+html.xmas #tree .body line {
+  stroke: #2f9e4a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+html.xmas #tree .trunk { fill: #7a4e2a; }
+
+/* bulbs: dead when off, high chroma when lit */
+html.xmas #tree .bulb.y     { fill: #a89a62; stroke: #6f6438; stroke-width: 0.8; }
+html.xmas #tree .bulb.y.lit { fill: #ffe100; stroke: #c9a800; }
+html.xmas #tree .bulb.r     { fill: #8f5a55; stroke: #5e3835; stroke-width: 0.8; }
+html.xmas #tree .bulb.r.lit { fill: #ff1414; stroke: #c40000; }
+html.xmas #tree .star       { stroke-linejoin: round; }
+
+html.xmas #tree .lbl text,
+html.xmas #tree .dots,
+html.xmas #tree .m {
+  font-family: "LM Math Xmas Subset", "Latin Modern Math", "STIX Two Math", "Cambria Math", serif;
+}
+html.xmas #tree .lbl text { font-size: 14.5px; fill: #ecebe4; }
+html.xmas #tree .lbl .sub { font-size: 10px; }
+html.xmas #tree .dots     { font-size: 15px; fill: #ecebe4; }
+
+html.xmas #tree figcaption {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+@media (min-width: 820px) {
+  html.xmas #tree {
+    position: absolute;
+    top: 30px;
+    right: 64px;
+    margin: 0;
+  }
+}
+
+/* --- falling snow, 1998 style: one tiny GIF, chunky pixels --- */
+html.xmas .snowflake {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 2;
+}
